@@ -49,6 +49,9 @@ class HandRecord:
     hole_cards: tuple = (None, None)
     community: list = field(default_factory=list)
     streets: dict = field(default_factory=dict)
+    pot: float = 0.0
     result: float = 0.0
+    suggestions: list = field(default_factory=list)  # list[Suggestion]
+    error_count: int = 0
     note: str = ""
     corrected: bool = False

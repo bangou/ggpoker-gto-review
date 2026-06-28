@@ -8,9 +8,86 @@ from datetime import datetime
 from typing import Optional
 
 from data.database import Database
-from recognizer.models import HandRecord
+from recognizer.models import HandRecord, Street, Action, ActionType, StreetActions
 
 logger = logging.getLogger(__name__)
+
+
+# ── 序列化/反序列化辅助 ────────────────────────────
+
+ACTION_TYPE_MAP = {
+    "fold": ActionType.FOLD,
+    "check": ActionType.CHECK,
+    "call": ActionType.CALL,
+    "bet": ActionType.BET,
+    "raise": ActionType.RAISE,
+    "allin": ActionType.ALLIN,
+}
+
+ACTION_TYPE_REV = {v: k for k, v in ACTION_TYPE_MAP.items()}
+
+STREET_MAP = {
+    "preflop": Street.PREFLOP,
+    "flop": Street.FLOP,
+    "turn": Street.TURN,
+    "river": Street.RIVER,
+}
+
+STREET_REV = {v: k for k, v in STREET_MAP.items()}
+
+
+def _streets_to_json(streets: dict) -> str:
+    """将 streets dict 序列化为 JSON"""
+    data = {}
+    for street_key, sa in streets.items():
+        if isinstance(street_key, Street):
+            name = STREET_REV.get(street_key, street_key.value)
+        else:
+            name = str(street_key)
+        data[name] = {
+            "pot": sa.pot,
+            "actions": [
+                {
+                    "player": a.player,
+                    "action": ACTION_TYPE_REV.get(a.action, a.action.value),
+                    "size": a.size,
+                    "is_hero": a.is_hero,
+                }
+                for a in sa.actions
+            ],
+        }
+    return json.dumps(data, ensure_ascii=False)
+
+
+def _streets_from_json(data: str) -> dict:
+    """从 JSON 恢复 streets dict"""
+    if not data:
+        return {}
+    try:
+        raw = json.loads(data)
+    except json.JSONDecodeError:
+        return {}
+
+    result = {}
+    for name, sa_data in raw.items():
+        street = STREET_MAP.get(name)
+        if not street:
+            continue
+        actions = [
+            Action(
+                player=a["player"],
+                action=ACTION_TYPE_MAP.get(a["action"], ActionType.FOLD),
+                size=a.get("size", 0.0),
+                is_hero=a.get("is_hero", False),
+            )
+            for a in sa_data.get("actions", [])
+        ]
+        result[street] = StreetActions(
+            street=street,
+            actions=actions,
+            pot=sa_data.get("pot", 0.0),
+        )
+    return result
 
 
 class HandStore:
@@ -27,9 +104,9 @@ class HandStore:
             self.db.execute("""
                 INSERT OR REPLACE INTO hands
                     (hand_id, timestamp, table_type, hero_position, stack_depth,
-                     hole_card_1, hole_card_2, community, pot, result,
+                     hole_card_1, hole_card_2, community, streets, pot, result,
                      note, corrected, error_count)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 hand.hand_id,
                 hand.timestamp.isoformat(),
@@ -39,11 +116,12 @@ class HandStore:
                 str(hand.hole_cards[0] or ""),
                 str(hand.hole_cards[1] or ""),
                 json.dumps([str(c) for c in hand.community]),
+                _streets_to_json(hand.streets),
                 hand.pot,
                 hand.result,
                 hand.note,
                 1 if hand.corrected else 0,
-                0,
+                hand.error_count,
             ))
             self.db.commit()
             return True
@@ -54,14 +132,7 @@ class HandStore:
     # ── 查 ──────────────────────────────────────────────
 
     def get_by_date(self, date_str: str) -> list:
-        """查询某日牌局列表
-
-        Args:
-            date_str: "2026-06-28" 格式
-
-        Returns:
-            list of dict
-        """
+        """查询某日牌局列表"""
         rows = self.db.execute(
             "SELECT * FROM hands WHERE timestamp LIKE ? ORDER BY timestamp DESC",
             (f"{date_str}%",)
@@ -69,6 +140,7 @@ class HandStore:
         return [dict(r) for r in rows]
 
     def get_by_id(self, hand_id: str) -> Optional[dict]:
+        """查询一手牌（返回 dict 格式行数据）"""
         row = self.db.execute(
             "SELECT * FROM hands WHERE hand_id = ?", (hand_id,)
         ).fetchone()
