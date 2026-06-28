@@ -44,3 +44,20 @@ GTO/
     ├── interaction-flow-v1.md
     └── updates/
 ```
+技术栈选择 PySide6，已确认。未来如需跨平台 UI 或 Web 化，UI 层需要重写
+写一个脚本，截取 GGPoker 窗口后，用窗口客户区的百分比坐标替代硬编码像素坐标
+
+比如底牌区域不是 (x=800, y=900)，而是 (left=30%, top=70%, width=15%, height=10%)
+
+这个改动不复杂，但能避免后续实机测试时识别全挂。
+翻前建议：confidence: high（范围表精确）
+
+常见翻后场景：confidence: medium
+
+未覆盖场景：不生成建议，标记 confidence: low，界面显示"此场景暂无建议"
+
+这样用户知道什么时候该信、什么时候该自己判断。
+
+2. recognizer/models.py 改了但没提
+
+更新记录里写了 HandRecord 加了 pot/suggestions/error_count 字段，但 pot 字段名跟 session_engine.py 里可能已有的字段会冲突——pot 在识别阶段可能已被占用（底池金额）。确认一下两边字段名是否一致。

@@ -10,7 +10,7 @@
 from typing import List
 
 from recognizer.models import HandRecord, Street, ActionType, Action
-from strategy.models import Suggestion, ErrorType
+from strategy.models import Suggestion, ErrorType, Confidence
 from strategy.ranges import RANKS, RANK_VALUES
 
 
@@ -215,6 +215,7 @@ def _check_cbet_scene(hand, street, i, community) -> Suggestion:
             recommended="下注约 1/3 底池",
             reason="干燥牌面你的范围优势大，c-bet 迫使对手弃牌或跟注弱牌",
             error_type=ErrorType.CBET_NOT_ENOUGH,
+            confidence=Confidence.MEDIUM,
         )
     # 湿润牌面，Hero 有牌时可下注
     if texture in ("wet", "very_wet"):
@@ -226,6 +227,7 @@ def _check_cbet_scene(hand, street, i, community) -> Suggestion:
                 recommended="下注约 1/2 底池",
                 reason="有摊牌价值或听牌时应持续攻击，过牌损失价值",
                 error_type=ErrorType.MISSED_VALUE,
+                confidence=Confidence.MEDIUM,
             )
     return None
 
@@ -247,6 +249,7 @@ def _fold_to_cbet(hand, street, i, community) -> Suggestion:
             recommended="跟注或加注",
             reason="弃牌使听牌价值为零，跟注看下一张的期望值更高",
             error_type=ErrorType.FOLDING_TOO_MUCH,
+            confidence=Confidence.MEDIUM,
         )
     # 完全没碰到的干燥牌面且无听牌 → 弃牌正确，无建议
     return None
@@ -270,6 +273,7 @@ def _call_cbet(hand, street, i, community) -> Suggestion:
                 recommended="弃牌",
                 reason="在湿润牌面用空气牌跟注，转牌河牌很难实现胜率",
                 error_type=ErrorType.CALLING_TOO_LOOSE,
+                confidence=Confidence.MEDIUM,
             )
     return None
 
@@ -294,5 +298,6 @@ def _hero_bet(hand, street, i, community) -> Suggestion:
                 recommended="过牌，看免费牌",
                 reason="干燥牌面中了就是中了，没中可能面对对手的加注难以继续",
                 error_type=ErrorType.OVERPLAYING,
+                confidence=Confidence.MEDIUM,
             )
     return None

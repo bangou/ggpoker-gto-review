@@ -10,7 +10,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from recognizer.region_map import Region, HERO_CARD_LEFT, HERO_CARD_RIGHT, COMMUNITY_CARDS, HERO_ACTION, POT_REGION, HERO_STACK
+from recognizer.region_map import Region, HERO_CARD_LEFT, HERO_CARD_RIGHT, COMMUNITY_CARDS, HERO_ACTION, POT_REGION, HERO_STACK, AbsoluteRegion
 from recognizer.card_identifier import CardIdentifier
 from recognizer.models import Action, ActionType, Street, StreetActions
 
@@ -96,13 +96,10 @@ class HandReader:
 
     @staticmethod
     def _crop(img: np.ndarray, region: Region) -> np.ndarray:
-        """从图像中裁剪指定区域"""
+        """从图像中裁剪指定百分比区域"""
         h, w = img.shape[:2]
-        x1 = max(0, region.x)
-        y1 = max(0, region.y)
-        x2 = min(w, region.x + region.w)
-        y2 = min(h, region.y + region.h)
-        return img[y1:y2, x1:x2]
+        abs_r = region.compute_absolute(w, h).clamp(w, h)
+        return img[abs_r.y:abs_r.y + abs_r.h, abs_r.x:abs_r.x + abs_r.w]
 
     @staticmethod
     def _ocr_region(img: np.ndarray) -> str:
