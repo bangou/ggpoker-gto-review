@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>更新记录 - v1 UI 规格完成 | GGPoker GTO 复盘分析软件</title>
+  <style>
+    body {
+      font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.7;
+    }
+    .container {
+      background: #fff;
+      border-radius: 8px;
+      padding: 32px 36px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 22px;
+      margin: 0 0 4px 0;
+      color: #1a1a1a;
+    }
+    .meta {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 24px;
+    }
+    .meta span {
+      margin-right: 16px;
+    }
+    h2 {
+      font-size: 17px;
+      margin: 24px 0 10px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #eee;
+      color: #333;
+    }
+    h3 {
+      font-size: 15px;
+      margin: 16px 0 6px 0;
+      color: #444;
+    }
+    ul {
+      margin: 6px 0 12px 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 3px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      background: #e8f0fe;
+      color: #1a56db;
+      padding: 0 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+    .doc-card {
+      background: #f8f9fa;
+      border: 1px solid #e8eaed;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 10px 0;
+    }
+    .doc-card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .next-step {
+      background: #f0f7ff;
+      border-left: 3px solid #1a56db;
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin-top: 12px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 28px 0 12px 0;
+    }
+    .footer {
+      font-size: 13px;
+      color: #aaa;
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>更新记录</h1>
+  <div class="meta">
+    <span>2026-06-28</span>
+    <span>v1</span>
+    <span class="tag">界面框架与信息架构设计完成</span>
+  </div>
+
+  <h2>本次升级内容</h2>
+  <p>完成第二阶段"界面框架与信息架构设计"，产出两份文档：</p>
+
+  <div class="doc-card">
+    <strong>docs/ui-spec-v1.md — UI 规格文档</strong>
+    <ul>
+      <li>5 个页面完整布局结构（ASCII 示意图）</li>
+      <li>暗色主题设计规范：颜色调色板、排版、间距</li>
+      <li>每个页面的关键交互元素定义</li>
+      <li>手动设置界面以模态弹窗实现</li>
+      <li>回放页信息展示顺序：牌局头 → 底牌/公共牌 → 逐街回放 → 错误面板</li>
+      <li>统计页 4 个 KPI：总手数、失误数、失误率、赢率 + 错误类型分布</li>
+    </ul>
+  </div>
+
+  <div class="doc-card">
+    <strong>docs/interaction-flow-v1.md — 交互流程文档</strong>
+    <ul>
+      <li>页面跳转地图：11 条跳转路径规则</li>
+      <li>核心链路 5 步骤：启动连接 → 开始记录 → 牌局进行 → 停止复盘 → 数据归档</li>
+      <li>5 条分支流程（修正信息、备注、统计筛选等）</li>
+      <li>3 个异常流程（窗口断开、识别失败、识别错误）</li>
+      <li>3 个典型使用场景</li>
+    </ul>
+  </div>
+
+  <h2>未完成事项</h2>
+  <p>无，第二阶段已关闭。</p>
+
+  <h2>当前遗留问题</h2>
+  <ul>
+    <li>具体 UI 框架 / 技术栈待第三阶段确定</li>
+    <li>窗口识别的具体实现方案待后续调研</li>
+  </ul>
+
+  <h2>下一步计划</h2>
+  <div class="next-step">
+    进入 <strong>第三阶段 — 项目脚手架与技术栈搭建</strong>，包括：
+  </div>
+  <ul>
+    <li>选择 UI 框架和桌面应用方案</li>
+    <li>搭建项目脚手架和目录结构</li>
+    <li>实现主界面静态原型</li>
+    <li>建立窗口识别的技术验证原型</li>
+  </ul>
+
+  <hr>
+  <div class="footer">GGPoker GTO 复盘分析软件 &mdash; 更新记录自动归档</div>
+</div>
+</body>
+</html>
