@@ -115,6 +115,28 @@ class StatisticsPage(QWidget):
 
         layout.addLayout(mid)
 
+    def load_stats(self, stats: dict):
+        """从 HandStore 获取的统计数据刷新界面"""
+        total = stats.get("total_hands", 0)
+        errors = stats.get("error_hands", 0)
+        rate = stats.get("error_rate", 0)
+        win = stats.get("win_rate", 0)
+
+        # 更新 KPI — 找到对应的 label 控件
+        for card in self.findChildren(QFrame, "kpi_card"):
+            labels = card.findChildren(QLabel)
+            if not labels:
+                continue
+            key = labels[-1].text()
+            if key == "总手数":
+                labels[0].setText(str(total))
+            elif key == "失误数":
+                labels[0].setText(str(errors))
+            elif key == "失误率":
+                labels[0].setText(f"{rate}/100")
+            elif key == "赢率":
+                labels[0].setText(f"{win:+.1f}/100")
+
     def _on_error_clicked(self, item):
         row = item.row()
         error_type = self.error_table.item(row, 0).text()

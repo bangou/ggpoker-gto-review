@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>更新记录 - v1 核心识别模块完成 | GGPoker GTO 复盘分析软件</title>
+  <style>
+    body {
+      font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.7;
+    }
+    .container { background: #fff; border-radius: 8px; padding: 32px 36px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    h1 { font-size: 22px; margin: 0 0 4px 0; color: #1a1a1a; }
+    .meta { font-size: 14px; color: #888; margin-bottom: 24px; }
+    .meta span { margin-right: 16px; }
+    h2 { font-size: 17px; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #eee; color: #333; }
+    h3 { font-size: 15px; margin: 16px 0 6px 0; color: #444; }
+    ul { margin: 6px 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 3px; }
+    .tag { display: inline-block; font-size: 12px; background: #e8f0fe; color: #1a56db; padding: 0 8px; border-radius: 4px; margin-left: 8px; }
+    .file-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    .file-table th { text-align: left; padding: 8px 12px; background: #f0f4f8; border-bottom: 2px solid #ddd; }
+    .file-table td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+    .next-step { background: #f0f7ff; border-left: 3px solid #1a56db; padding: 12px 16px; border-radius: 4px; margin-top: 12px; }
+    hr { border: none; border-top: 1px solid #eee; margin: 28px 0 12px 0; }
+    .footer { font-size: 13px; color: #aaa; text-align: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>更新记录</h1>
+  <div class="meta">
+    <span>2026-06-28</span>
+    <span>v1</span>
+    <span class="tag">核心识别模块完成</span>
+  </div>
+
+  <h2>本次升级内容</h2>
+  <p>完成第四阶段"核心识别模块开发"。</p>
+
+  <h3>recognizer/ 完整实现</h3>
+  <table class="file-table">
+    <tr><th>文件</th><th>说明</th></tr>
+    <tr><td>window_manager.py</td><td>窗口管理器 — pygetwindow 扫描 + mss/pyautogui 截图</td></tr>
+    <tr><td>region_map.py</td><td>区域坐标映射 — 底牌/公共牌/动作像素坐标</td></tr>
+    <tr><td>card_identifier.py</td><td>牌面识别器 — OCR 主策略 + 模板匹配预留</td></tr>
+    <tr><td>hand_reader.py</td><td>牌局读取器 — 截图 → 结构化数据</td></tr>
+    <tr><td>session_engine.py</td><td>识别循环 — 1s 周期 + 状态机（新局/更新/结束）</td></tr>
+    <tr><td>models.py</td><td>数据结构 — HandRecord / Street / Action</td></tr>
+  </table>
+
+  <h3>data/ 完整实现</h3>
+  <table class="file-table">
+    <tr><th>文件</th><th>说明</th></tr>
+    <tr><td>database.py</td><td>SQLite 建表（hands + settings）</td></tr>
+    <tr><td>hand_store.py</td><td>手牌 CRUD — 保存/查询/统计/备注/修正</td></tr>
+  </table>
+
+  <h3>main.py 应用控制器</h3>
+  <ul>
+    <li>Application 类串联三层架构</li>
+    <li>启动自动扫描窗口，信号绑定</li>
+    <li>识别到新牌局同步更新 UI</li>
+  </ul>
+
+  <h2>未完成事项</h2>
+  <p>无，第四阶段已关闭。</p>
+
+  <h2>当前遗留问题</h2>
+  <ul>
+    <li>像素坐标为 1920×1080 参考值，需在真实 GGPoker 标定</li>
+    <li>OCR 准确率待实测，可能需补充模板匹配</li>
+    <li>逐动作记录尚未细化</li>
+  </ul>
+
+  <h2>下一步计划</h2>
+  <div class="next-step">
+    进入 <strong>第五阶段 — UI 界面绑定与功能集成</strong>，包括：
+  </div>
+  <ul>
+    <li>牌局列表页、回放页、统计页绑定真实数据源</li>
+    <li>完善多页面导航切换</li>
+    <li>设置弹窗配置持久化</li>
+    <li>联调识别 → 存储 → 展示完整链路</li>
+  </ul>
+
+  <hr>
+  <div class="footer">GGPoker GTO 复盘分析软件 &mdash; 更新记录自动归档</div>
+</div>
+</body>
+</html>
