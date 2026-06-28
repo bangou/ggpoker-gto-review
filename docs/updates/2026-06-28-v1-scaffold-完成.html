@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>更新记录 - v1 脚手架完成 | GGPoker GTO 复盘分析软件</title>
+  <style>
+    body {
+      font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.7;
+    }
+    .container {
+      background: #fff;
+      border-radius: 8px;
+      padding: 32px 36px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 22px; margin: 0 0 4px 0; color: #1a1a1a; }
+    .meta { font-size: 14px; color: #888; margin-bottom: 24px; }
+    .meta span { margin-right: 16px; }
+    h2 { font-size: 17px; margin: 24px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #eee; color: #333; }
+    h3 { font-size: 15px; margin: 16px 0 6px 0; color: #444; }
+    ul { margin: 6px 0 12px 0; padding-left: 20px; }
+    li { margin-bottom: 3px; }
+    .tag { display: inline-block; font-size: 12px; background: #e8f0fe; color: #1a56db; padding: 0 8px; border-radius: 4px; margin-left: 8px; }
+    .stack-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    .stack-table th { text-align: left; padding: 8px 12px; background: #f0f4f8; border-bottom: 2px solid #ddd; }
+    .stack-table td { padding: 8px 12px; border-bottom: 1px solid #eee; }
+    .next-step { background: #f0f7ff; border-left: 3px solid #1a56db; padding: 12px 16px; border-radius: 4px; margin-top: 12px; }
+    .file-tree { font-family: Consolas, monospace; font-size: 13px; line-height: 1.8; background: #f8f9fa; padding: 16px 20px; border-radius: 6px; margin: 10px 0; }
+    hr { border: none; border-top: 1px solid #eee; margin: 28px 0 12px 0; }
+    .footer { font-size: 13px; color: #aaa; text-align: center; margin-top: 20px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>更新记录</h1>
+  <div class="meta">
+    <span>2026-06-28</span>
+    <span>v1</span>
+    <span class="tag">技术选型与脚手架搭建完成</span>
+  </div>
+
+  <h2>本次升级内容</h2>
+  <p>完成第三阶段"技术选型与项目脚手架搭建"。</p>
+
+  <h3>技术栈选定</h3>
+  <table class="stack-table">
+    <tr><th>层次</th><th>选型</th><th>原因</th></tr>
+    <tr><td>语言</td><td>Python 3.11+</td><td>窗口识别生态最成熟，全栈统一语言</td></tr>
+    <tr><td>UI 框架</td><td>PySide6 (Qt)</td><td>内置 Qt Designer 可视化布局</td></tr>
+    <tr><td>窗口识别</td><td>pygetwindow + pyautogui</td><td>几行代码即可抓取 GGPoker 窗口</td></tr>
+    <tr><td>数据存储</td><td>SQLite</td><td>Python 内置，零配置</td></tr>
+    <tr><td>图像处理</td><td>OpenCV + Pillow</td><td>牌面/文字识别预处理</td></tr>
+  </table>
+
+  <h3>项目结构</h3>
+  <div class="file-tree">
+GTO/<br/>
+├── main.py<br/>
+├── requirements.txt<br/>
+├── .gitignore<br/>
+├── docs/<br/>
+├── ui/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# PySide6 界面层<br/>
+├── recognizer/&nbsp;&nbsp;&nbsp;# 窗口识别层<br/>
+├── data/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 数据持久化层<br/>
+└── assets/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;# 图标与样式文件
+  </div>
+
+  <h3>可运行原型</h3>
+  <ul>
+    <li>空壳应用已可 <code>python main.py</code> 启动</li>
+    <li>主界面窗口显示，暗色主题已配置</li>
+    <li>依赖清单完整，<code>pip install -r requirements.txt</code> 即装即用</li>
+  </ul>
+
+  <h2>未完成事项</h2>
+  <p>无，第三阶段已关闭。</p>
+
+  <h2>当前遗留问题</h2>
+  <ul>
+    <li>窗口识别的 GGPoker 实际适配待第四阶段验证</li>
+    <li>UI 各页面尚未绑定具体功能（只有空壳布局）</li>
+  </ul>
+
+  <h2>下一步计划</h2>
+  <div class="next-step">
+    进入 <strong>第四阶段 — 核心识别模块开发</strong>，包括：
+  </div>
+  <ul>
+    <li>GGPoker 窗口定位与截图捕获</li>
+    <li>手牌文字/图像识别原型</li>
+    <li>关键决策点自动记录逻辑</li>
+    <li>本地数据结构设计与持久化</li>
+  </ul>
+
+  <hr>
+  <div class="footer">GGPoker GTO 复盘分析软件 &mdash; 更新记录自动归档</div>
+</div>
+</body>
+</html>
